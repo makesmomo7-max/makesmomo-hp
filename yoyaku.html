@@ -236,6 +236,17 @@
     #consultForm.hidden {
       display: none;
     }
+  .form-link {
+      display: block;
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      background: var(--mm-primary);
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
@@ -247,83 +258,14 @@
     </header>
 
     <div class="card">
-      <form id="consultForm" action="#" method="post" novalidate>
-        <div class="field">
-          <label for="name">ご担当者氏名 <span class="optional">（必須）</span></label>
-          <input type="text" id="name" name="name" required autocomplete="name" placeholder="山田 太郎">
-        </div>
-
-        <div class="field">
-          <label for="company">会社名（御社の正式名称） <span class="optional">（任意）</span></label>
-          <input type="text" id="company" name="company" autocomplete="organization" placeholder="株式会社〇〇">
-        </div>
-
-        <div class="field">
-          <label for="email">メールアドレス <span class="optional">（必須）</span></label>
-          <input type="email" id="email" name="email" required autocomplete="email" placeholder="example@email.com">
-        </div>
-
-        <div class="field">
-          <span class="label-block">相談方法 <span class="optional">（必須）</span></span>
-          <div class="radio-group" role="radiogroup" aria-label="相談方法">
-            <label class="radio-item">
-              <input type="radio" name="method" value="対面" required>
-              <span>対面</span>
-            </label>
-            <label class="radio-item">
-              <input type="radio" name="method" value="オンライン">
-              <span>オンライン</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="label-block">希望日時</span>
-          <p class="field-note">※ご予約は2週間前までにお申し込みください</p>
-          <label for="datetime1">第1希望日時 <span class="optional">（必須）</span></label>
-          <input type="datetime-local" id="datetime1" name="datetime1" required>
-        </div>
-
-        <div class="field">
-          <label for="datetime2">第2希望日時 <span class="optional">（任意）</span></label>
-          <input type="datetime-local" id="datetime2" name="datetime2">
-        </div>
-
-        <div class="field">
-          <label for="datetime3">第3希望日時 <span class="optional">（任意）</span></label>
-          <input type="datetime-local" id="datetime3" name="datetime3">
-        </div>
-
-        <div class="field">
-          <label for="message">ご相談内容（人事・総務関連） <span class="optional">（必須）</span></label>
-          <textarea id="message" name="message" required placeholder="こちらにご相談内容をご記載ください"></textarea>
-        </div>
-
-        <button type="submit">送信する</button>
-      </form>
-
-      <div id="successPanel" class="success" role="status" aria-live="polite">
-        <div class="success-icon" aria-hidden="true">✓</div>
-        <h2>送信が完了しました</h2>
-        <p>予約を受け付けました。確認メールをお送りします。</p>
-      </div>
+      <p>ご予約・ご相談は、Googleフォームで受け付けています。</p>
+      <p>ご予約は2週間前までにお申し込みください。「ご相談・お問い合わせ内容」の欄に、次の内容をご記入ください。</p>
+      <ul>
+        <li>相談方法（対面・オンライン）</li>
+        <li>希望日時（第1〜第3希望）</li>
+      </ul>
+      <a class="form-link" href="https://docs.google.com/forms/d/1vxMW4_OTX3egCxFB5VPa4qX-Y-nngtrKOTK1BGG4-Eo/viewform" target="_blank" rel="noopener noreferrer">Googleフォームを開く</a>
     </div>
   </div>
-
-  <script>
-    (function () {
-      var form = document.getElementById("consultForm");
-      var success = document.getElementById("successPanel");
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        if (!form.checkValidity()) {
-          form.reportValidity();
-          return;
-        }
-        form.classList.add("hidden");
-        success.classList.add("is-visible");
-      });
-    })();
-  </script>
 </body>
 </html>
